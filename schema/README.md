@@ -35,3 +35,16 @@ following section:
 ```
 
 And the `odcs-json-schema-latest.json` should be updated with the latest version changes.
+
+## Next release: `-dev` file
+
+ODPS releases twice a year, in March and September, with minor versions only. The schema of the **next planned release** lives in `odps-json-schema-vX.Y.Z-dev.json` while it is being built.
+
+- It starts as a copy of the current production schema. Approved RFCs are merged into `dev` as they are validated, and their schema changes land in this file. Until then, it equals the current release.
+- `odps-json-schema-latest.json` is kept byte-identical to it.
+- It may change at any time. Do not pin it in production.
+- At release, the file is renamed to `odps-json-schema-vX.Y.Z.json`, dropping the `-dev` suffix.
+- If a release has no approved change, the version number does not change and no `-dev` file exists.
+- The schema of a published version may still receive silent fixes (bug fixes, regex and typo corrections, clarified defaults), so the versioned file is not byte-stable.
+
+Currently: `odps-json-schema-v1.2.0-dev.json` (target: March 2027).
